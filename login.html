@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Login</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+<div class="container">
+    <h2>Blood Bank Login</h2>
+
+    <form method="post">
+        <label>Select Role</label>
+        <select name="role">
+            <option value="admin">Admin</option>
+            <option value="user">User</option>
+        </select>
+
+        <label>Admin ID</label>
+        <input type="text" name="admin_id">
+
+        <label>Password</label>
+        <input type="password" name="password">
+
+        <button type="submit">Login</button>
+    </form>
+
+    {% for msg in get_flashed_messages() %}
+        <p style="color:red">{{msg}}</p>
+    {% endfor %}
+</div>
+</body>
+</html>

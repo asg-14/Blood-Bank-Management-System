@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Admin Dashboard</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+
+<div class="container">
+    <h1>Admin Dashboard</h1>
+
+    <!-- BASIC AGGREGATES -->
+    <p><b>Total Donors:</b> {{ total_donors }}</p>
+    <p><b>Pending Donor Requests:</b> {{ pending_requests }}</p>
+
+    <hr>
+
+    <!-- BLOOD STOCK (VIEW / AGGREGATE) -->
+    <h3>Blood Stock Summary</h3>
+    <table>
+        <tr>
+            <th>Blood Group</th>
+            <th>Total Units Available</th>
+        </tr>
+        {% for b in blood_stock %}
+        <tr>
+            <td>{{ b[0] }}</td>
+            <td>{{ b[1] }}</td>
+        </tr>
+        {% endfor %}
+    </table>
+
+    <br>
+
+    <!-- DONOR SUMMARY (AGGREGATE VIEW) -->
+    <h3>Donor Summary (Aggregate View)</h3>
+    <table>
+        <tr>
+            <th>Blood Group</th>
+            <th>Total Donors</th>
+        </tr>
+        {% for d in donor_summary %}
+        <tr>
+            <td>{{ d[0] }}</td>
+            <td>{{ d[1] }}</td>
+        </tr>
+        {% endfor %}
+    </table>
+
+    <br>
+
+    <!-- NAVIGATION -->
+    <div class="nav">
+        <a href="/donor_requests">Donor Requests</a>
+        <a href="/urgent_requests">Urgent Requests</a>
+        <a href="/records">Records (JOIN Reports)</a>
+        <a href="/logout">Logout</a>
+    </div>
+</div>
+
+</body>
+</html>

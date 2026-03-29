@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>User Dashboard</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+
+<div class="container">
+    <h2>User Dashboard</h2>
+
+    <!-- =============================== -->
+    <!-- NOTICE BOARD (TRIGGER / DML) -->
+    <!-- =============================== -->
+    <h3>Notice Board</h3>
+
+    {% if notifications %}
+        {% for n in notifications %}
+            <div class="notice">{{ n[1] }}</div>
+        {% endfor %}
+    {% else %}
+        <p>No notifications available.</p>
+    {% endif %}
+
+    <hr>
+
+    <!-- =============================== -->
+    <!-- BLOOD AVAILABILITY (VIEW) -->
+    <!-- =============================== -->
+    {% if stock %}
+    <h3>Current Blood Availability</h3>
+
+    <table>
+        <tr>
+            <th>Blood Group</th>
+            <th>Units Available</th>
+        </tr>
+        {% for b in stock %}
+        <tr>
+            <td>{{ b[0] }}</td>
+            <td>{{ b[1] }}</td>
+        </tr>
+        {% endfor %}
+    </table>
+    {% endif %}
+
+    <br>
+
+    <!-- =============================== -->
+    <!-- NAVIGATION -->
+    <!-- =============================== -->
+    <div class="nav">
+        <a href="/donate_rules">Donate</a>
+        <a href="/receive">Receive</a>
+        <a href="/logout">Logout</a>
+    </div>
+</div>
+
+</body>
+</html>

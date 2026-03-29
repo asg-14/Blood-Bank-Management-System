@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Records</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+
+<div class="container">
+    <h2>Complete Records</h2>
+
+    <!-- ===================================== -->
+    <!-- FILTER BY BLOOD GROUP -->
+    <!-- ===================================== -->
+    <h3>Filter Donors by Blood Group</h3>
+
+    <form method="get" action="/records">
+        <select name="blood_group">
+            <option value="">All Blood Groups</option>
+            <option value="A+">A+</option>
+            <option value="A-">A-</option>
+            <option value="B+">B+</option>
+            <option value="B-">B-</option>
+            <option value="O+">O+</option>
+            <option value="O-">O-</option>
+            <option value="AB+">AB+</option>
+            <option value="AB-">AB-</option>
+        </select>
+
+        <button type="submit">Filter</button>
+    </form>
+
+    <br>
+
+    <!-- ===================================== -->
+    <!-- DONOR DETAILS -->
+    <!-- ===================================== -->
+    <h3>Donor Details</h3>
+
+    {% if donors %}
+    <table>
+        <tr>
+            <th>Donor ID</th>
+            <th>Name</th>
+            <th>Age</th>
+            <th>Gender</th>
+            <th>Blood Group</th>
+            <th>Phone Number</th>
+        </tr>
+
+        {% for d in donors %}
+        <tr>
+            <td>{{ d[0] }}</td>
+            <td>{{ d[1] }}</td>
+            <td>{{ d[2] }}</td>
+            <td>{{ d[3] }}</td>
+            <td>{{ d[4] }}</td>
+            <td>{{ d[5] }}</td>
+        </tr>
+        {% endfor %}
+    </table>
+    {% else %}
+        <p>No donor records found.</p>
+    {% endif %}
+
+    <br>
+
+    <!-- ===================================== -->
+    <!-- DONOR SUMMARY -->
+    <!-- ===================================== -->
+    <h3>Donor Summary (Aggregate Report)</h3>
+
+    {% if donor_summary %}
+    <table>
+        <tr>
+            <th>Blood Group</th>
+            <th>Total Donors</th>
+        </tr>
+
+        {% for s in donor_summary %}
+        <tr>
+            <td>{{ s[0] }}</td>
+            <td>{{ s[1] }}</td>
+        </tr>
+        {% endfor %}
+    </table>
+    {% else %}
+        <p>No donor summary available.</p>
+    {% endif %}
+
+    <br>
+
+    <a href="/admin">Back to Admin Dashboard</a>
+</div>
+
+</body>
+</html>

@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Urgent Requests</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+<div class="container">
+    <h2>Urgent Blood Requests</h2>
+
+    <table>
+        <tr><th>Blood Group</th><th>Units</th><th>Message</th></tr>
+        {% for u in urgent %}
+        <tr>
+            <td>{{u[1]}}</td>
+            <td>{{u[2]}}</td>
+            <td>{{u[3]}}</td>
+        </tr>
+        {% endfor %}
+    </table>
+
+    <h3>Send Warning</h3>
+    <form method="post" action="/send_warning">
+        <textarea name="message" required></textarea>
+        <button>Send</button>
+    </form>
+
+    <a href="/admin">Back</a>
+</div>
+</body>
+</html>

@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Receive Blood</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+
+<div class="container">
+    <h2>Receive Blood</h2>
+
+    <!-- ===================================== -->
+    <!-- BLOOD AVAILABILITY (VIEW + AGGREGATE) -->
+    <!-- ===================================== -->
+    <h3>Available Blood Stock</h3>
+
+    {% if stock %}
+    <table>
+        <tr>
+            <th>Blood Group</th>
+            <th>Units Available</th>
+        </tr>
+        {% for b in stock %}
+        <tr>
+            <td>{{ b[0] }}</td>
+            <td>{{ b[1] }}</td>
+        </tr>
+        {% endfor %}
+    </table>
+    {% else %}
+        <p>No blood stock data available.</p>
+    {% endif %}
+
+    <br>
+
+    <!-- ===================================== -->
+    <!-- BLOOD REQUEST FORM -->
+    <!-- ===================================== -->
+    <h3>Request Blood</h3>
+
+    <form method="post">
+
+        <label><b>Blood Group</b></label>
+        <select name="blood_group" required>
+            <option value="">Select Blood Group</option>
+            {% for b in stock %}
+            <option value="{{ b[0] }}">{{ b[0] }}</option>
+            {% endfor %}
+        </select>
+
+        <label><b>Units Required</b></label>
+        <input type="number" name="units" min="1" required>
+
+        <label>
+            <input type="checkbox" name="urgent">
+            Mark as Urgent Request
+        </label>
+
+        <br><br>
+        <button type="submit">Submit Request</button>
+    </form>
+
+    <br>
+    <a href="/user">Back to User Dashboard</a>
+</div>
+
+</body>
+</html>
